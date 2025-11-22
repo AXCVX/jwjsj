@@ -1,237 +1,378 @@
-<!DOCTYPE html><html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>شحن جواهر فري فاير — نسخة أولية</title>
+  <title>شحن جواهر فري فاير — نسخة نهائية</title>
   <style>
-    :root{--primary:#007bff;--accent:#e40000}
+    :root{
+      --primary:#007bff;
+      --accent:#e40000;
+      --bg:#f3f5f7;
+      --card:#ffffff;
+      --muted:#7b7f86;
+      --success:#28a745;
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:Tahoma, Arial, sans-serif;background:#f3f5f7;color:#111}
-    header{position:relative}/* Slider */
-.hero-slider{height:220px;overflow:hidden;position:relative}
-.hero-slider img{width:100%;height:220px;object-fit:cover;display:block}
-.hero-dots{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
-.hero-dots button{width:10px;height:10px;border-radius:50%;border:none;opacity:.6}
-.hero-dots button.active{opacity:1;box-shadow:0 0 0 3px rgba(0,0,0,0.2)}
-
-/* top strip */
-.top-strip{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#151515;color:#fff}
-.top-strip .icon{width:64px;height:64px;border-radius:8px;flex:0 0 64px;background:#222;display:flex;align-items:center;justify-content:center;font-size:28px}
-.top-strip .banner{flex:1;height:64px;border-radius:8px;background-image:linear-gradient(90deg,#222,#303030);display:flex;align-items:center;justify-content:center;color:#ddd}
-
-/* container */
-.container{max-width:980px;margin:16px auto;padding:0 12px}
-.section{background:#fff;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
-.section-title{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.section-title .num{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
-
-/* ID box */
-.id-row{display:flex;gap:10px}
-.id-row input{flex:1;padding:12px;border:1px solid #d0d7de;border-radius:8px;font-size:16px}
-.id-actions{width:160px}
-.btn{display:inline-block;padding:10px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
-.btn-primary{background:var(--primary);color:#fff}
-.btn-ghost{background:#f1f3f5;border:1px solid #d7dbe0}
-
-.account-info{margin-top:10px;padding:10px;border-radius:8px;background:#fafafa;border:1px dashed #e6e6e6;display:none}
-.account-info .line{display:flex;justify-content:space-between;padding:6px 0}
-
-/* gems */
-.gems-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.gem-box{display:flex;align-items:center;gap:10px;padding:14px;border-radius:10px;border:2px solid transparent;cursor:pointer;background:#fbfbfb}
-.gem-box img{width:44px;height:44px;object-fit:cover;border-radius:8px}
-.gem-box.selected{border-color:var(--primary);box-shadow:0 6px 18px rgba(0,123,255,0.08)}
-
-.price-bar{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px;border-radius:8px;background:#f7fbff;border:1px solid #e7f0ff}
-.price-big{font-size:20px;font-weight:800;color:var(--primary)}
-
-/* payments */
-.payments{display:flex;gap:10px;flex-wrap:wrap}
-.payment{padding:10px 12px;border-radius:10px;border:1px solid #eee;cursor:pointer}
-.payment.selected{border-color:var(--primary);background:rgba(0,123,255,0.06)}
-
-/* footer actions */
-.actions{display:flex;gap:10px;margin-top:12px}
-@media (max-width:640px){.gems-grid{grid-template-columns:1fr}}
-
+    body{margin:0;font-family:Tahoma, Arial, sans-serif;background:var(--bg);color:#111;line-height:1.35}
+    a{color:inherit}
+    .container{max-width:980px;margin:18px auto;padding:0 14px}
+    header{margin-bottom:12px}
+    /* Slider */
+    .hero-slider{height:220px;overflow:hidden;position:relative;border-radius:10px}
+    .hero-slider img{width:100%;height:220px;object-fit:cover;display:block}
+    .hero-dots{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;z-index:5}
+    .hero-dots button{width:12px;height:12px;border-radius:50%;border:none;opacity:.6;background:#fff}
+    .hero-dots button.active{opacity:1;box-shadow:0 0 0 4px rgba(0,0,0,0.18)}
+    /* top strip */
+    .top-strip{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#151515;color:#fff;border-radius:8px;margin-top:12px}
+    .top-strip .icon{width:64px;height:64px;border-radius:8px;flex:0 0 64px;background:#222;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+    .top-strip .banner{flex:1;height:64px;border-radius:8px;background-image:linear-gradient(90deg,#222,#303030);display:flex;align-items:center;justify-content:center;color:#ddd;padding:0 12px}
+    /* sections */
+    .section{background:var(--card);border-radius:10px;padding:14px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .section-title{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .section-title .num{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    /* ID */
+    .id-row{display:flex;flex-direction:column;gap:10px}
+    .id-row .input-wrap{display:flex;gap:10px}
+    .id-row input{flex:1;padding:12px;border:1px solid #d0d7de;border-radius:8px;font-size:16px}
+    .btn{display:inline-block;padding:10px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-ghost{background:#f1f3f5;border:1px solid #d7dbe0}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .account-info{margin-top:10px;padding:10px;border-radius:8px;background:#fafafa;border:1px dashed #e6e6e6;display:none}
+    .account-info .line{display:flex;justify-content:space-between;padding:6px 0}
+    /* gems (radio-style) */
+    .gems-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .gem-box{position:relative;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:2px solid transparent;cursor:pointer;background:linear-gradient(180deg,#fff,#fbfbff);transition:all .18s;user-select:none}
+    .gem-box .gem-thumb{width:64px;height:64px;flex:0 0 64px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #eee;background:#f8fbff}
+    .gem-box img{width:100%;height:100%;object-fit:cover;display:block}
+    .gem-meta{display:flex;flex-direction:column;gap:6px}
+    .gem-meta .amount{font-weight:800;font-size:17px}
+    .gem-meta .desc{color:var(--muted);font-size:13px}
+    .gem-box .radio-badge{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;border:2px solid #ddd;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;color:#666}
+    .gem-box.selected{border-color:var(--primary);box-shadow:0 10px 30px rgba(0,123,255,0.08);transform:translateY(-4px)}
+    /* price bar */
+    .price-bar{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:12px;border-radius:10px;background:#f7fbff;border:1px solid #e7f0ff}
+    .price-big{font-size:20px;font-weight:900;color:var(--primary)}
+    /* payments */
+    .payments{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .payment{padding:10px 12px;border-radius:10px;border:1px solid #eee;cursor:pointer;background:#fff;transition:all .15s}
+    .payment.selected{border-color:var(--primary);background:rgba(0,123,255,0.06);transform:translateY(-3px)}
+    /* footer actions */
+    .actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .note{color:var(--muted);font-size:13px;margin-top:8px}
+    @media (max-width:700px){.gems-grid{grid-template-columns:1fr}.top-strip{flex-direction:column;align-items:flex-start}}
   </style>
 </head>
-<body><header>
-  <div class="hero-slider" id="hero">
-    <!-- صور جاهزة اختياريًا من مصادر عامة -->
-    <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c2f0a8a0f3f1a4b3e8d9a0a7f4b9a2f" alt="slider1">
-    <img src="https://images.unsplash.com/photo-1558981403-c5f9891e6d8f?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f7d9b8a6b4c2d3e1f0a8b9c7d6e5f4a" alt="slider2" style="display:none">
-    <div class="hero-dots" id="dots"></div>
-  </div>  <div class="top-strip">
-    <div class="icon">FF</div>
-    <div class="banner">بانر إعلاني أو عرض — ضع صورتك أو النص هنا</div>
+<body>
+  <div class="container">
+    <header>
+      <div class="hero-slider" id="hero">
+        <!-- صور جاهزة عامة -->
+        <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c2f0a8a0f3f1a4b3e8d9a0a7f4b9a2f" alt="slider1">
+        <img src="https://images.unsplash.com/photo-1558981403-c5f9891e6d8f?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f7d9b8a6b4c2d3e1f0a8b9c7d6e5f4a" alt="slider2" style="display:none">
+        <div class="hero-dots" id="dots"></div>
+      </div>
+
+      <div class="top-strip" style="margin-top:12px">
+        <div class="icon">FF</div>
+        <div class="banner">بانر إعلاني أو عرض — ضع صورتك أو النص هنا</div>
+      </div>
+    </header>
+
+    <!-- Section 1 -->
+    <section class="section" id="section-id">
+      <div class="section-title"><div class="num">1</div><div>ضع الاي دي الخاص بحسابك</div></div>
+
+      <div class="id-row">
+        <div class="input-wrap">
+          <input id="playerId" type="text" placeholder="اكتب الاي دي هنا (مثال: 4453360429)" autocomplete="off" />
+        </div>
+
+        <!-- زر التسجيل moved under input -->
+        <div style="margin-top:6px">
+          <button id="loginBtn" class="btn btn-primary">تسجيل الدخول</button>
+        </div>
+
+        <div class="account-info" id="accountInfo" aria-live="polite">
+          <div class="line"><div>اسم الحساب</div><div id="accName">-</div></div>
+          <div class="line"><div>الاي دي</div><div id="accUid">-</div></div>
+          <div style="text-align:left;margin-top:8px">
+            <button id="logoutBtn" class="btn btn-ghost">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <div id="loginMsg" class="note" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="section" id="section-gems">
+      <div class="section-title"><div class="num">2</div><div>كمية الشحن</div></div>
+
+      <div class="gems-grid" id="gemsGrid" role="list">
+        <!-- كل صندوق جوهرة يحوي رقم الجواهر وسعر أساسي -->
+        <div class="gem-box" role="listitem" tabindex="0" data-amount="100" data-base-price="50" aria-checked="false">
+          <div class="gem-thumb"><img alt="100" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a6b7c9c"></div>
+          <div class="gem-meta">
+            <div class="amount">100 جوهرة</div>
+            <div class="desc">أساسي: 50 ج.م</div>
+          </div>
+          <div class="radio-badge">1</div>
+        </div>
+
+        <div class="gem-box" role="listitem" tabindex="0" data-amount="210" data-base-price="100" aria-checked="false">
+          <div class="gem-thumb"><img alt="210" src="https://images.unsplash.com/photo-1549893078-1b8b1e5329b6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b6d7a8c"></div>
+          <div class="gem-meta">
+            <div class="amount">210 جوهرة</div>
+            <div class="desc">أساسي: 100 ج.م</div>
+          </div>
+          <div class="radio-badge">2</div>
+        </div>
+
+        <div class="gem-box" role="listitem" tabindex="0" data-amount="530" data-base-price="250" aria-checked="false">
+          <div class="gem-thumb"><img alt="530" src="https://images.unsplash.com/photo-1526378725098-7f31bf1f1b7d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a9b0c1d"></div>
+          <div class="gem-meta">
+            <div class="amount">530 جوهرة</div>
+            <div class="desc">أساسي: 250 ج.م</div>
+          </div>
+          <div class="radio-badge">3</div>
+        </div>
+
+        <div class="gem-box" role="listitem" tabindex="0" data-amount="1080" data-base-price="500" aria-checked="false">
+          <div class="gem-thumb"><img alt="1080" src="https://images.unsplash.com/photo-1516567727247-2b7b3fdc3f95?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2c3d4e5f"></div>
+          <div class="gem-meta">
+            <div class="amount">1080 جوهرة</div>
+            <div class="desc">أساسي: 500 ج.م</div>
+          </div>
+          <div class="radio-badge">4</div>
+        </div>
+
+        <div class="gem-box" role="listitem" tabindex="0" data-amount="2180" data-base-price="1000" aria-checked="false" style="grid-column:1/-1">
+          <div class="gem-thumb"><img alt="2180" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b8c9d0a"></div>
+          <div class="gem-meta">
+            <div class="amount">2180 جوهرة</div>
+            <div class="desc">أساسي: 1000 ج.م</div>
+          </div>
+          <div class="radio-badge">5</div>
+        </div>
+      </div>
+
+      <div class="price-bar" aria-live="polite">
+        <div>السعر الحالي</div>
+        <div class="price-big" id="currentPrice">اختر كمية</div>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="section" id="section-payment">
+      <div class="section-title"><div class="num">3</div><div>طرق الدفع</div></div>
+
+      <div class="payments" id="payments" role="tablist">
+        <div class="payment selected" role="tab" data-mult="1" data-name="فودافون كاش">فودافون كاش</div>
+        <div class="payment" role="tab" data-mult="1.1" data-name="فيزا / ماستر">فيزا / ماستر</div>
+        <div class="payment" role="tab" data-mult="1.2" data-name="PayPal">PayPal</div>
+      </div>
+
+      <div class="actions">
+        <button id="proceedBtn" class="btn btn-primary">إجراء الشحن</button>
+        <button id="resetBtn" class="btn btn-ghost">إعادة تعيين</button>
+      </div>
+
+      <div class="note" id="proceedNote">ملاحظة: هذا اختبار واجهة؛ عملية الدفع والشحن ليست متصلة فعليًا.</div>
+    </section>
+
   </div>
-</header><main class="container">
-  <!-- Section 1 -->
-  <div class="section" id="section-id">
-    <div class="section-title"><div class="num">1</div><div>ضع الاي دي الخاص بحسابك</div></div><div class="id-row">
-  <input id="playerId" type="text" placeholder="اكتب الاي دي هنا (مثال: 4453360429)" />
-  <div class="id-actions">
-    <button id="loginBtn" class="btn btn-primary">تسجيل الدخول</button>
-  </div>
-</div>
 
-<div class="account-info" id="accountInfo">
-  <div class="line"><div>اسم الحساب</div><div id="accName">-</div></div>
-  <div class="line"><div>الاي دي</div><div id="accUid">-</div></div>
-  <div style="text-align:left;margin-top:8px"><button id="logoutBtn" class="btn btn-ghost">تسجيل الخروج</button></div>
-</div>
+  <script>
+  (function(){
+    // Slider
+    const hero = document.getElementById('hero');
+    const imgs = Array.from(hero.querySelectorAll('img'));
+    const dots = document.getElementById('dots');
+    let idx = 0, timer;
+    imgs.forEach((img,i)=>{
+      const btn = document.createElement('button');
+      btn.addEventListener('click',()=>{ show(i); resetAuto(); });
+      dots.appendChild(btn);
+    });
+    function show(i){
+      imgs.forEach((im,j)=> im.style.display = (j===i)?'block':'none');
+      Array.from(dots.children).forEach((b,j)=> b.classList.toggle('active', j===i));
+      idx = i;
+    }
+    function next(){ show((idx+1)%imgs.length); }
+    function resetAuto(){ clearInterval(timer); timer = setInterval(next,4000); }
+    resetAuto(); show(0);
 
-  </div>  <!-- Section 2 -->  <div class="section" id="section-gems">
-    <div class="section-title"><div class="num">2</div><div>كمية الشحن</div></div><div class="gems-grid" id="gemsGrid">
-  <!-- كل صندوق جوهرة يحوي رقم الجواهر وسعر أساسي -->
-  <div class="gem-box" data-amount="100" data-base-price="50"><img src="https://images.unsplash.com/photo-1593642532973-d31b6557fa68?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a6b7c9c" alt="gem"> <div><div style="font-weight:700">100 جوهرة</div><div class="small">رمز جوهره</div></div></div>
-  <div class="gem-box" data-amount="210" data-base-price="100"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b6d7a8c" alt="gem"> <div><div style="font-weight:700">210 جوهرة</div><div class="small">رمز جوهره</div></div></div>
-  <div class="gem-box" data-amount="530" data-base-price="250"><img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a9b0c1d" alt="gem"> <div><div style="font-weight:700">530 جوهرة</div><div class="small">رمز جوهره</div></div></div>
-  <div class="gem-box" data-amount="1080" data-base-price="500"><img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2c3d4e5f" alt="gem"> <div><div style="font-weight:700">1080 جوهرة</div><div class="small">رمز جوهره</div></div></div>
-  <div class="gem-box" data-amount="2180" data-base-price="1000"><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b8c9d0a" alt="gem"> <div><div style="font-weight:700">2180 جوهرة</div><div class="small">رمز جوهره</div></div></div>
-</div>
+    // Elements
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const playerIdInput = document.getElementById('playerId');
+    const accountInfo = document.getElementById('accountInfo');
+    const accName = document.getElementById('accName');
+    const accUid = document.getElementById('accUid');
+    const loginMsg = document.getElementById('loginMsg');
+    const gemsGrid = document.getElementById('gemsGrid');
+    const gemBoxes = Array.from(document.querySelectorAll('.gem-box'));
+    const payments = Array.from(document.querySelectorAll('.payment'));
+    const currentPriceEl = document.getElementById('currentPrice');
+    const proceedBtn = document.getElementById('proceedBtn');
+    const resetBtn = document.getElementById('resetBtn');
 
-<div class="price-bar">
-  <div>السعر الحالي</div>
-  <div class="price-big" id="currentPrice">اختر كمية</div>
-</div>
+    let logged = false;
+    let currentUser = null;
+    let selectedGem = null;
+    let selectedPayment = payments[0];
 
-  </div>  <!-- Section 3 -->  <div class="section" id="section-payment">
-    <div class="section-title"><div class="num">3</div><div>طرق الدفع</div></div><div class="payments" id="payments">
-  <div class="payment" data-mult="1" data-name="فودافون كاش">فودافون كاش</div>
-  <div class="payment" data-mult="1.1" data-name="فيزا / ماستر">فيزا / ماستر</div>
-  <div class="payment" data-mult="1.2" data-name="PayPal">PayPal</div>
-</div>
+    // helper: show temporary message
+    function showMsg(text, timeout=2500){
+      loginMsg.style.display = 'block';
+      loginMsg.textContent = text;
+      setTimeout(()=>{ loginMsg.style.display = 'none'; }, timeout);
+    }
 
-<div class="actions">
-  <button id="proceedBtn" class="btn btn-primary">إجراء الشحن</button>
-  <button id="resetBtn" class="btn btn-ghost">إعادة تعيين</button>
-</div>
+    // fetch with timeout
+    function fetchWithTimeout(url, opts={}, timeout=8000){
+      return new Promise((resolve, reject)=>{
+        const timer = setTimeout(()=> reject(new Error('timeout')), timeout);
+        fetch(url, opts).then(r=>{
+          clearTimeout(timer);
+          resolve(r);
+        }).catch(e=>{
+          clearTimeout(timer);
+          reject(e);
+        });
+      });
+    }
 
-  </div></main><script>
-// --- Slider logic (تبديل بين صورتين تلقائياً) ---
-(function(){
-  const hero = document.getElementById('hero');
-  const imgs = Array.from(hero.querySelectorAll('img'));
-  const dots = document.getElementById('dots');
-  let idx = 0;
+    // login flow
+    async function doLogin(){
+      if(logged) return;
+      const uid = playerIdInput.value.trim();
+      if(!uid){ showMsg('رجاءً أدخل الاي دي'); playerIdInput.focus(); return; }
 
-  imgs.forEach((img,i)=>{
-    const btn = document.createElement('button');
-    btn.addEventListener('click',()=>{ show(i); resetAuto(); });
-    dots.appendChild(btn);
-  });
+      loginBtn.disabled = true; loginBtn.textContent = 'جاري التحقق...';
+      try{
+        // note: API endpoint (user provided). If CORS blocked, this will throw.
+        const url = 'https://bimoallapis.vercel.app/checkban/' + encodeURIComponent(uid);
+        const resp = await fetchWithTimeout(url, {method:'GET', credentials:'omit'}, 9000);
+        if(!resp.ok){
+          throw new Error('خطأ في الاستجابة: ' + resp.status);
+        }
+        const data = await resp.json();
 
-  function show(i){
-    imgs.forEach((im,j)=> im.style.display = (j===i)?'block':'none');
-    Array.from(dots.children).forEach((b,j)=> b.classList.toggle('active', j===i));
-    idx = i;
-  }
-
-  function next(){ show((idx+1)%imgs.length); }
-  let timer = setInterval(next,4000);
-  function resetAuto(){ clearInterval(timer); timer = setInterval(next,4000); }
-  show(0);
-})();
-
-// --- Login / API call ---
-const loginBtn = document.getElementById('loginBtn');
-const logoutBtn = document.getElementById('logoutBtn');
-const playerIdInput = document.getElementById('playerId');
-const accountInfo = document.getElementById('accountInfo');
-const accName = document.getElementById('accName');
-const accUid = document.getElementById('accUid');
-let logged = false;
-let currentUser = null;
-
-loginBtn.addEventListener('click', async ()=>{
-  if(!logged){
-    const uid = playerIdInput.value.trim();
-    if(!uid){ alert('رجاءً أدخل الاي دي'); return; }
-    loginBtn.disabled = true; loginBtn.textContent = 'جاري التحقق...';
-    try{
-      const resp = await fetch('https://bimoallapis.vercel.app/checkban/' + encodeURIComponent(uid));
-      if(!resp.ok) throw new Error('خطأ في الشبكة');
-      const data = await resp.json();
-      if(data && data.result && data.result.username){
-        currentUser = { uid: data.result.uid || uid, username: data.result.username };
-        accName.textContent = currentUser.username;
-        accUid.textContent = currentUser.uid;
-        accountInfo.style.display = 'block';
-        logged = true;
-        loginBtn.textContent = 'مسجل كـ ' + currentUser.username;
-        loginBtn.classList.remove('btn-primary');
-        loginBtn.classList.add('btn-ghost');
-      } else {
-        alert('لم يتم العثور على اسم للمستخدم');
+        // expected structure: { api:..., result: { uid, username, ...}, status: 'success' }
+        if(data && data.result && data.result.username){
+          currentUser = { uid: data.result.uid || uid, username: data.result.username };
+          accName.textContent = currentUser.username;
+          accUid.textContent = currentUser.uid;
+          accountInfo.style.display = 'block';
+          logged = true;
+          loginBtn.textContent = 'مسجل كـ ' + currentUser.username;
+          loginBtn.classList.remove('btn-primary');
+          loginBtn.classList.add('btn-ghost');
+        } else {
+          // fallback message if API succeeded but data not present
+          throw new Error('لم يتم العثور على بيانات المستخدم في الاستجابة.');
+        }
+      } catch (err){
+        console.error('Login error:', err);
+        // detect common causes
+        if(err.message && err.message.toLowerCase().includes('cors')){
+          alert('الطلب تم رفضه بسبب سياسة CORS. شغّل الملف عبر سيرفر محلي أو استخدم بروكسي سيرفر.');
+        } else if(err.message && err.message.toLowerCase().includes('timeout')){
+          alert('انتهى الوقت المحدد للاتصال بالـ API. حاول مجددًا.');
+        } else {
+          alert('فشل جلب بيانات المستخدم: ' + (err.message || 'خطأ غير معروف'));
+        }
+      } finally {
+        loginBtn.disabled = false;
       }
-    }catch(err){ console.error(err); alert('حدث خطأ أثناء جلب البيانات'); }
-    finally{ loginBtn.disabled = false; }
-  }
-});
+    }
 
-logoutBtn.addEventListener('click', ()=>{
-  logged = false; currentUser = null;
-  accName.textContent = '-'; accUid.textContent = '-'; accountInfo.style.display = 'none';
-  loginBtn.textContent = 'تسجيل الدخول'; loginBtn.classList.remove('btn-ghost'); loginBtn.classList.add('btn-primary');
-  playerIdInput.value = '';
-});
+    // wire login button and Enter key
+    loginBtn.addEventListener('click', doLogin);
+    playerIdInput.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') doLogin(); });
 
-// --- Gems selection and price calculation ---
-const gemBoxes = Array.from(document.querySelectorAll('.gem-box'));
-const payments = Array.from(document.querySelectorAll('.payment'));
-const currentPriceEl = document.getElementById('currentPrice');
-let selectedGem = null;
-let selectedPayment = payments[0]; payments[0].classList.add('selected');
+    // logout
+    logoutBtn.addEventListener('click', ()=>{
+      logged = false; currentUser = null;
+      accName.textContent = '-'; accUid.textContent = '-'; accountInfo.style.display = 'none';
+      loginBtn.textContent = 'تسجيل الدخول'; loginBtn.classList.remove('btn-ghost'); loginBtn.classList.add('btn-primary');
+      playerIdInput.value = '';
+    });
 
-function updatePrice(){
-  if(!selectedGem){ currentPriceEl.textContent = 'اختر كمية'; return; }
-  const base = Number(selectedGem.dataset.basePrice);
-  const mult = Number(selectedPayment.dataset.mult) || 1;
-  const price = Math.round(base * mult);
-  currentPriceEl.textContent = price + ' ₪';
-}
+    // Gems: radio-style selection (keyboard accessible)
+    function selectGem(el){
+      gemBoxes.forEach(b=>{
+        b.classList.remove('selected');
+        b.setAttribute('aria-checked','false');
+      });
+      if(!el) { selectedGem = null; updatePrice(); return; }
+      el.classList.add('selected');
+      el.setAttribute('aria-checked','true');
+      selectedGem = el;
+      updatePrice();
+    }
 
-gemBoxes.forEach(box=>{
-  box.addEventListener('click', ()=>{
-    gemBoxes.forEach(b=>b.classList.remove('selected'));
-    box.classList.add('selected');
-    selectedGem = box;
-    updatePrice();
-  });
-});
+    gemBoxes.forEach(box=>{
+      box.addEventListener('click', ()=> selectGem(box));
+      box.addEventListener('keyup', (e)=> { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectGem(box); } });
+    });
 
-payments.forEach(p=>{
-  p.addEventListener('click', ()=>{
-    payments.forEach(x=>x.classList.remove('selected'));
-    p.classList.add('selected');
-    selectedPayment = p;
-    updatePrice();
-  });
-});
+    // Payments
+    payments.forEach(p=>{
+      p.addEventListener('click', ()=>{
+        payments.forEach(x=>x.classList.remove('selected'));
+        p.classList.add('selected');
+        selectedPayment = p;
+        updatePrice();
+      });
+    });
 
-// proceed button (سيتم لاحقاً ربطه بهندل الشحن الحقيقي)
-document.getElementById('proceedBtn').addEventListener('click', ()=>{
-  if(!logged){ alert('يجب تسجيل الدخول أولاً'); return; }
-  if(!selectedGem){ alert('اختر كمية الجواهر'); return; }
-  const amount = selectedGem.dataset.amount;
-  const uid = currentUser.uid;
-  const price = currentPriceEl.textContent;
-  alert('ستتم عملية الشحن لهذا الحساب:
-' + currentUser.username + '
-UID: ' + uid + '
-كمية: ' + amount + '
-' + 'المبلغ: ' + price + '
-طريقة الدفع: ' + (selectedPayment.dataset.name || selectedPayment.textContent));
-});
+    // update price
+    function updatePrice(){
+      if(!selectedGem){
+        currentPriceEl.textContent = 'اختر كمية';
+        return;
+      }
+      const base = Number(selectedGem.dataset.basePrice) || 0;
+      const mult = Number(selectedPayment.dataset.mult) || 1;
+      const price = Math.round(base * mult);
+      currentPriceEl.textContent = price + ' ج.م';
+    }
 
-// reset
-document.getElementById('resetBtn').addEventListener('click', ()=>{
-  gemBoxes.forEach(b=>b.classList.remove('selected'));
-  payments.forEach(x=>x.classList.remove('selected'));
-  payments[0].classList.add('selected'); selectedPayment = payments[0]; selectedGem = null; updatePrice();
-});
+    // proceed
+    proceedBtn.addEventListener('click', ()=>{
+      if(!logged){ alert('يجب تسجيل الدخول أولاً'); return; }
+      if(!selectedGem){ alert('اختر كمية الجواهر'); return; }
+      const amount = selectedGem.dataset.amount;
+      const uid = currentUser.uid;
+      const price = currentPriceEl.textContent;
+      const paymentName = selectedPayment.dataset.name || selectedPayment.textContent;
+      alert('ستتم عملية الشحن (اختبار واجهة):\\n' +
+            'المستخدم: ' + currentUser.username + '\\n' +
+            'UID: ' + uid + '\\n' +
+            'كمية: ' + amount + '\\n' +
+            'المبلغ: ' + price + '\\n' +
+            'طريقة الدفع: ' + paymentName);
+      // هنا يمكنك استدعاء API الشحن الحقيقي أو فتح نافذة دفع
+    });
 
-</script></body>
-</html>
+    // reset
+    resetBtn.addEventListener('click', ()=>{
+      selectGem(null);
+      payments.forEach(x=>x.classList.remove('selected'));
+      payments[0].classList.add('selected'); selectedPayment = payments[0];
+      updatePrice();
+    });
+
+    // Accessibility: focus styles (optional enhancement)
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Tab'){ document.body.classList.add('show-focus'); } });
+
+  })();
+  </script>
+</body>
+                                      </html>

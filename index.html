@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>شحن جواهر فري فاير — نسخة أولية</title>
+  <style>
+    :root{--primary:#007bff;--accent:#e40000}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Tahoma, Arial, sans-serif;background:#f3f5f7;color:#111}
+    header{position:relative}/* Slider */
+.hero-slider{height:220px;overflow:hidden;position:relative}
+.hero-slider img{width:100%;height:220px;object-fit:cover;display:block}
+.hero-dots{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
+.hero-dots button{width:10px;height:10px;border-radius:50%;border:none;opacity:.6}
+.hero-dots button.active{opacity:1;box-shadow:0 0 0 3px rgba(0,0,0,0.2)}
+
+/* top strip */
+.top-strip{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#151515;color:#fff}
+.top-strip .icon{width:64px;height:64px;border-radius:8px;flex:0 0 64px;background:#222;display:flex;align-items:center;justify-content:center;font-size:28px}
+.top-strip .banner{flex:1;height:64px;border-radius:8px;background-image:linear-gradient(90deg,#222,#303030);display:flex;align-items:center;justify-content:center;color:#ddd}
+
+/* container */
+.container{max-width:980px;margin:16px auto;padding:0 12px}
+.section{background:#fff;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.section-title{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.section-title .num{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+
+/* ID box */
+.id-row{display:flex;gap:10px}
+.id-row input{flex:1;padding:12px;border:1px solid #d0d7de;border-radius:8px;font-size:16px}
+.id-actions{width:160px}
+.btn{display:inline-block;padding:10px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-ghost{background:#f1f3f5;border:1px solid #d7dbe0}
+
+.account-info{margin-top:10px;padding:10px;border-radius:8px;background:#fafafa;border:1px dashed #e6e6e6;display:none}
+.account-info .line{display:flex;justify-content:space-between;padding:6px 0}
+
+/* gems */
+.gems-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gem-box{display:flex;align-items:center;gap:10px;padding:14px;border-radius:10px;border:2px solid transparent;cursor:pointer;background:#fbfbfb}
+.gem-box img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.gem-box.selected{border-color:var(--primary);box-shadow:0 6px 18px rgba(0,123,255,0.08)}
+
+.price-bar{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px;border-radius:8px;background:#f7fbff;border:1px solid #e7f0ff}
+.price-big{font-size:20px;font-weight:800;color:var(--primary)}
+
+/* payments */
+.payments{display:flex;gap:10px;flex-wrap:wrap}
+.payment{padding:10px 12px;border-radius:10px;border:1px solid #eee;cursor:pointer}
+.payment.selected{border-color:var(--primary);background:rgba(0,123,255,0.06)}
+
+/* footer actions */
+.actions{display:flex;gap:10px;margin-top:12px}
+@media (max-width:640px){.gems-grid{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body><header>
+  <div class="hero-slider" id="hero">
+    <!-- صور جاهزة اختياريًا من مصادر عامة -->
+    <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c2f0a8a0f3f1a4b3e8d9a0a7f4b9a2f" alt="slider1">
+    <img src="https://images.unsplash.com/photo-1558981403-c5f9891e6d8f?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f7d9b8a6b4c2d3e1f0a8b9c7d6e5f4a" alt="slider2" style="display:none">
+    <div class="hero-dots" id="dots"></div>
+  </div>  <div class="top-strip">
+    <div class="icon">FF</div>
+    <div class="banner">بانر إعلاني أو عرض — ضع صورتك أو النص هنا</div>
+  </div>
+</header><main class="container">
+  <!-- Section 1 -->
+  <div class="section" id="section-id">
+    <div class="section-title"><div class="num">1</div><div>ضع الاي دي الخاص بحسابك</div></div><div class="id-row">
+  <input id="playerId" type="text" placeholder="اكتب الاي دي هنا (مثال: 4453360429)" />
+  <div class="id-actions">
+    <button id="loginBtn" class="btn btn-primary">تسجيل الدخول</button>
+  </div>
+</div>
+
+<div class="account-info" id="accountInfo">
+  <div class="line"><div>اسم الحساب</div><div id="accName">-</div></div>
+  <div class="line"><div>الاي دي</div><div id="accUid">-</div></div>
+  <div style="text-align:left;margin-top:8px"><button id="logoutBtn" class="btn btn-ghost">تسجيل الخروج</button></div>
+</div>
+
+  </div>  <!-- Section 2 -->  <div class="section" id="section-gems">
+    <div class="section-title"><div class="num">2</div><div>كمية الشحن</div></div><div class="gems-grid" id="gemsGrid">
+  <!-- كل صندوق جوهرة يحوي رقم الجواهر وسعر أساسي -->
+  <div class="gem-box" data-amount="100" data-base-price="50"><img src="https://images.unsplash.com/photo-1593642532973-d31b6557fa68?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a6b7c9c" alt="gem"> <div><div style="font-weight:700">100 جوهرة</div><div class="small">رمز جوهره</div></div></div>
+  <div class="gem-box" data-amount="210" data-base-price="100"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b6d7a8c" alt="gem"> <div><div style="font-weight:700">210 جوهرة</div><div class="small">رمز جوهره</div></div></div>
+  <div class="gem-box" data-amount="530" data-base-price="250"><img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a9b0c1d" alt="gem"> <div><div style="font-weight:700">530 جوهرة</div><div class="small">رمز جوهره</div></div></div>
+  <div class="gem-box" data-amount="1080" data-base-price="500"><img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2c3d4e5f" alt="gem"> <div><div style="font-weight:700">1080 جوهرة</div><div class="small">رمز جوهره</div></div></div>
+  <div class="gem-box" data-amount="2180" data-base-price="1000"><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b8c9d0a" alt="gem"> <div><div style="font-weight:700">2180 جوهرة</div><div class="small">رمز جوهره</div></div></div>
+</div>
+
+<div class="price-bar">
+  <div>السعر الحالي</div>
+  <div class="price-big" id="currentPrice">اختر كمية</div>
+</div>
+
+  </div>  <!-- Section 3 -->  <div class="section" id="section-payment">
+    <div class="section-title"><div class="num">3</div><div>طرق الدفع</div></div><div class="payments" id="payments">
+  <div class="payment" data-mult="1" data-name="فودافون كاش">فودافون كاش</div>
+  <div class="payment" data-mult="1.1" data-name="فيزا / ماستر">فيزا / ماستر</div>
+  <div class="payment" data-mult="1.2" data-name="PayPal">PayPal</div>
+</div>
+
+<div class="actions">
+  <button id="proceedBtn" class="btn btn-primary">إجراء الشحن</button>
+  <button id="resetBtn" class="btn btn-ghost">إعادة تعيين</button>
+</div>
+
+  </div></main><script>
+// --- Slider logic (تبديل بين صورتين تلقائياً) ---
+(function(){
+  const hero = document.getElementById('hero');
+  const imgs = Array.from(hero.querySelectorAll('img'));
+  const dots = document.getElementById('dots');
+  let idx = 0;
+
+  imgs.forEach((img,i)=>{
+    const btn = document.createElement('button');
+    btn.addEventListener('click',()=>{ show(i); resetAuto(); });
+    dots.appendChild(btn);
+  });
+
+  function show(i){
+    imgs.forEach((im,j)=> im.style.display = (j===i)?'block':'none');
+    Array.from(dots.children).forEach((b,j)=> b.classList.toggle('active', j===i));
+    idx = i;
+  }
+
+  function next(){ show((idx+1)%imgs.length); }
+  let timer = setInterval(next,4000);
+  function resetAuto(){ clearInterval(timer); timer = setInterval(next,4000); }
+  show(0);
+})();
+
+// --- Login / API call ---
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const playerIdInput = document.getElementById('playerId');
+const accountInfo = document.getElementById('accountInfo');
+const accName = document.getElementById('accName');
+const accUid = document.getElementById('accUid');
+let logged = false;
+let currentUser = null;
+
+loginBtn.addEventListener('click', async ()=>{
+  if(!logged){
+    const uid = playerIdInput.value.trim();
+    if(!uid){ alert('رجاءً أدخل الاي دي'); return; }
+    loginBtn.disabled = true; loginBtn.textContent = 'جاري التحقق...';
+    try{
+      const resp = await fetch('https://bimoallapis.vercel.app/checkban/' + encodeURIComponent(uid));
+      if(!resp.ok) throw new Error('خطأ في الشبكة');
+      const data = await resp.json();
+      if(data && data.result && data.result.username){
+        currentUser = { uid: data.result.uid || uid, username: data.result.username };
+        accName.textContent = currentUser.username;
+        accUid.textContent = currentUser.uid;
+        accountInfo.style.display = 'block';
+        logged = true;
+        loginBtn.textContent = 'مسجل كـ ' + currentUser.username;
+        loginBtn.classList.remove('btn-primary');
+        loginBtn.classList.add('btn-ghost');
+      } else {
+        alert('لم يتم العثور على اسم للمستخدم');
+      }
+    }catch(err){ console.error(err); alert('حدث خطأ أثناء جلب البيانات'); }
+    finally{ loginBtn.disabled = false; }
+  }
+});
+
+logoutBtn.addEventListener('click', ()=>{
+  logged = false; currentUser = null;
+  accName.textContent = '-'; accUid.textContent = '-'; accountInfo.style.display = 'none';
+  loginBtn.textContent = 'تسجيل الدخول'; loginBtn.classList.remove('btn-ghost'); loginBtn.classList.add('btn-primary');
+  playerIdInput.value = '';
+});
+
+// --- Gems selection and price calculation ---
+const gemBoxes = Array.from(document.querySelectorAll('.gem-box'));
+const payments = Array.from(document.querySelectorAll('.payment'));
+const currentPriceEl = document.getElementById('currentPrice');
+let selectedGem = null;
+let selectedPayment = payments[0]; payments[0].classList.add('selected');
+
+function updatePrice(){
+  if(!selectedGem){ currentPriceEl.textContent = 'اختر كمية'; return; }
+  const base = Number(selectedGem.dataset.basePrice);
+  const mult = Number(selectedPayment.dataset.mult) || 1;
+  const price = Math.round(base * mult);
+  currentPriceEl.textContent = price + ' ₪';
+}
+
+gemBoxes.forEach(box=>{
+  box.addEventListener('click', ()=>{
+    gemBoxes.forEach(b=>b.classList.remove('selected'));
+    box.classList.add('selected');
+    selectedGem = box;
+    updatePrice();
+  });
+});
+
+payments.forEach(p=>{
+  p.addEventListener('click', ()=>{
+    payments.forEach(x=>x.classList.remove('selected'));
+    p.classList.add('selected');
+    selectedPayment = p;
+    updatePrice();
+  });
+});
+
+// proceed button (سيتم لاحقاً ربطه بهندل الشحن الحقيقي)
+document.getElementById('proceedBtn').addEventListener('click', ()=>{
+  if(!logged){ alert('يجب تسجيل الدخول أولاً'); return; }
+  if(!selectedGem){ alert('اختر كمية الجواهر'); return; }
+  const amount = selectedGem.dataset.amount;
+  const uid = currentUser.uid;
+  const price = currentPriceEl.textContent;
+  alert('ستتم عملية الشحن لهذا الحساب:
+' + currentUser.username + '
+UID: ' + uid + '
+كمية: ' + amount + '
+' + 'المبلغ: ' + price + '
+طريقة الدفع: ' + (selectedPayment.dataset.name || selectedPayment.textContent));
+});
+
+// reset
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  gemBoxes.forEach(b=>b.classList.remove('selected'));
+  payments.forEach(x=>x.classList.remove('selected'));
+  payments[0].classList.add('selected'); selectedPayment = payments[0]; selectedGem = null; updatePrice();
+});
+
+</script></body>
+</html>
